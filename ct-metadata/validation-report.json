@@ -1,52 +1,63 @@
 {
-  "source": "Public production log.v3.json endpoints",
-  "checks": "Chrome JSON Schema Draft 7 validation with format checking; required fields; public-key SHA-256 matches Log ID; Static CT MMD <= 60 seconds; endpoint agreement; contiguous temporal intervals.",
+  "source": "Public v2 log.v3.json endpoints",
+  "checks": "Public-key SHA-256 matches Log ID; Static CT MMD <= 60 seconds; endpoint hosts and temporal intervals match config/sunlight-production.yaml; metadata stored verbatim as served.",
+  "config": "config/sunlight-production.yaml",
+  "operator": "operator-v2.json",
+  "metadata_dir": "logs-v2",
+  "retrieved_at": "2026-11-26",
   "logs": [
     {
-      "log": "ct-2026h2",
-      "source": "https://ct-2026h2-bucket.sheca.com/log.v3.json",
-      "log_id": "Cglgyjk8Pg1ai0LqtC6Hz8kaqvzEmpODSRNm3IelIqo=",
-      "mmd_seconds": 60,
-      "status": "active",
-      "status_timestamp": "2026-09-21T00:00:00Z",
-      "public_key_hash_matches_log_id": true
-    },
-    {
       "log": "ct-2027h1",
-      "source": "https://ct-2027h1-bucket.sheca.com/log.v3.json",
-      "log_id": "/6sV+04gOrNi7YekbpOjxEN0g7eWMLB4ZcY2qA4os04=",
+      "shortname": "XuHui2027H1",
+      "friendly_name": "HongKou2027H1",
+      "source": "https://ct-2027h1-bucket-v2.sheca.com/log.v3.json",
+      "log_id": "ml7tAV3XAHKcSr/TmSSIySBlyfN642llkyna6rvKgiQ=",
       "mmd_seconds": 60,
       "status": "active",
-      "status_timestamp": "2026-09-21T00:00:00Z",
-      "public_key_hash_matches_log_id": true
+      "status_timestamp": "2026-11-23T00:00:00Z",
+      "log_software": "filippo.io/sunlight v0.10.3",
+      "public_key_hash_matches_log_id": true,
+      "intended_use_present": false
     },
     {
       "log": "ct-2027h2",
-      "source": "https://ct-2027h2-bucket.sheca.com/log.v3.json",
-      "log_id": "4dKdGNWYRqtrkGI4apITCdTpLfH53HY9uCEBs7uuIdc=",
+      "shortname": "XuHui2027H2",
+      "friendly_name": "HongKou2027H2",
+      "source": "https://ct-2027h2-bucket-v2.sheca.com/log.v3.json",
+      "log_id": "/llfxyhxOuO+4vUQQtaLZAc6YE2d+exO0PMuWqlHEnc=",
       "mmd_seconds": 60,
       "status": "active",
-      "status_timestamp": "2026-09-21T00:00:00Z",
-      "public_key_hash_matches_log_id": true
+      "status_timestamp": "2026-11-23T00:00:00Z",
+      "log_software": "filippo.io/sunlight v0.10.3",
+      "public_key_hash_matches_log_id": true,
+      "intended_use_present": false,
+      "note": "Served submission_url/description use the host ct-2027h2-sunlighti-v2.sheca.com (extra 'i'), which differs from config/sunlight-production.yaml (ct-2027h2-sunlight-v2.sheca.com)."
     },
     {
       "log": "ct-2028h1",
-      "source": "https://ct-2028h1-bucket.sheca.com/log.v3.json",
-      "log_id": "sDXT6fTaACkCGHHEW6UpidrdUb2Mnota0zrt0LP1xC0=",
+      "shortname": "JingAn2028H1",
+      "friendly_name": "PuDong2028H1",
+      "source": "https://ct-2028h1-bucket-v2.sheca.com/log.v3.json",
+      "log_id": "9QDgQ088g8CsSyNkpfK0cjIZVv/CIXDeurkElg4hmlw=",
       "mmd_seconds": 60,
       "status": "active",
-      "status_timestamp": "2026-09-21T00:00:00Z",
-      "public_key_hash_matches_log_id": true
+      "status_timestamp": "2026-11-23T00:00:00Z",
+      "log_software": "filippo.io/sunlight v0.10.3",
+      "public_key_hash_matches_log_id": true,
+      "intended_use_present": false
     },
     {
       "log": "ct-2028h2",
-      "source": "https://ct-2028h2-bucket.sheca.com/log.v3.json",
-      "log_id": "6yfKv1JFhTd94npcCJdaCgAuI9K98ksx0URHxEzTYDM=",
+      "shortname": "JingAn2028H2",
+      "friendly_name": "PuDong2028H2",
+      "source": "https://ct-2028h2-bucket-v2.sheca.com/log.v3.json",
+      "log_id": "NzeW75yL1d6WRo3Zk43iytZKNZbI+ZAc+5oo8Wsq7n0=",
       "mmd_seconds": 60,
       "status": "active",
-      "status_timestamp": "2026-09-21T00:00:00Z",
-      "public_key_hash_matches_log_id": true
+      "status_timestamp": "2026-11-23T00:00:00Z",
+      "log_software": "filippo.io/sunlight v0.10.3",
+      "public_key_hash_matches_log_id": true,
+      "intended_use_present": false
     }
-  ],
-  "schema_validation": "passed: operator.json and all five log metadata files"
+  ]
 }

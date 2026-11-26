@@ -5,7 +5,7 @@ listen:
     #hosts:
     #- ct-test.sunlight.sheca.com
     #cache: /var/db/sunlight/autocert-staging/
-checkpoints: /tank/shared/checkpoints.db
+checkpoints: /var/lib/sunlight/checkpoints.db
 logs:
   - shortname: ct-test-2026h2
     inception: 2026-09-01
@@ -14,8 +14,8 @@ logs:
     monitoringprefix: https://ct-test-2026h2-bucket.sheca.com
     ccadbroots: testing
     extraroots: /etc/sunlight/extra-roots-staging.pem
-    secret: /tank/enc/sheca2026h2.seed.bin
-    cache: /tank/caches/ct-test-2026h2/cache.db
+    secret: /etc/sunlight/secrets/sheca2026h2.seed.bin
+    cache: /var/lib/sunlight/caches/ct-test-2026h2/cache.db
     poolsize: 750
     s3region: ap-southeast-1
     s3bucket: ct-test-2026h2
@@ -30,8 +30,8 @@ logs:
     monitoringprefix: https://ct-test-2027h1-bucket.sheca.com
     ccadbroots: testing
     extraroots: /etc/sunlight/extra-roots-staging.pem
-    secret: /tank/enc/sheca2027h1.seed.bin
-    cache: /tank/caches/ct-test-2027h1/cache.db
+    secret: /etc/sunlight/secrets/sheca2027h1.seed.bin
+    cache: /var/lib/sunlight/caches/ct-test-2027h1/cache.db
     poolsize: 750
     s3region: ap-southeast-1
     s3bucket: ct-test-2027h1
@@ -46,8 +46,8 @@ logs:
     monitoringprefix: https://ct-test-2027h2-bucket.sheca.com
     ccadbroots: testing
     extraroots: /etc/sunlight/extra-roots-staging.pem
-    secret: /tank/enc/sheca2027h2.seed.bin
-    cache: /tank/caches/ct-test-2027h2/cache.db
+    secret: /etc/sunlight/secrets/sheca2027h2.seed.bin
+    cache: /var/lib/sunlight/caches/ct-test-2027h2/cache.db
     poolsize: 750
     s3region: ap-southeast-1
     s3bucket: ct-test-2027h2
@@ -62,8 +62,8 @@ logs:
     monitoringprefix: https://ct-test-2028h1-bucket.sheca.com
     ccadbroots: testing
     extraroots: /etc/sunlight/extra-roots-staging.pem
-    secret: /tank/enc/sheca2028h1.seed.bin
-    cache: /tank/caches/ct-test-2028h1/cache.db
+    secret: /etc/sunlight/secrets/sheca2028h1.seed.bin
+    cache: /var/lib/sunlight/caches/ct-test-2028h1/cache.db
     poolsize: 750
     s3region: ap-southeast-1
     s3bucket: ct-test-2028h1
@@ -78,8 +78,8 @@ logs:
     monitoringprefix: https://ct-test-2028h2-bucket.sheca.com
     ccadbroots: testing
     extraroots: /etc/sunlight/extra-roots-staging.pem
-    secret: /tank/enc/sheca2028h2.seed.bin
-    cache: /tank/caches/ct-test-2028h2/cache.db
+    secret: /etc/sunlight/secrets/sheca2028h2.seed.bin
+    cache: /var/lib/sunlight/caches/ct-test-2028h2/cache.db
     poolsize: 750
     s3region: ap-southeast-1
     s3bucket: ct-test-2028h2

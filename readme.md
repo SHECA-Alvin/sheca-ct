@@ -11,7 +11,7 @@ S3 endpoint hostnames have been redacted as `https://s3-endpoint.example.invalid
 ## 1. Project and Deployment Overview
 
 - Project: [FiloSottile/sunlight](https://github.com/FiloSottile/sunlight)
-- Version: recorded as `sunlight-0.9.0` based on the provided server directory name; the running binary version has not been verified.
+- Version: the v2 production logs report `filippo.io/sunlight v0.10.3` via their public metadata; the provided server directory is named `sunlight-0.9.0`.
 - Region: both production and test environments are in Singapore.
 - Production Sunlight server: 24 CPU cores and 64 GB RAM.
 - Test Sunlight server: 16 CPU cores and 32 GB RAM.
@@ -38,11 +38,11 @@ The diagram contains no IP addresses or domain names. Arrows indicate requests o
 
 | Shard | Test Log / Bucket | Production Log / Bucket | `notafterstart` | `notafterlimit` |
 | --- | --- | --- | --- | --- |
-| 2026h2 | `ct-test-2026h2` | `ct-2026h2` | `2026-07-01T00:00:00Z` | `2027-01-01T00:00:00Z` |
-| 2027h1 | `ct-test-2027h1` | `ct-2027h1` | `2027-01-01T00:00:00Z` | `2027-07-01T00:00:00Z` |
-| 2027h2 | `ct-test-2027h2` | `ct-2027h2` | `2027-07-01T00:00:00Z` | `2028-01-01T00:00:00Z` |
-| 2028h1 | `ct-test-2028h1` | `ct-2028h1` | `2028-01-01T00:00:00Z` | `2028-07-01T00:00:00Z` |
-| 2028h2 | `ct-test-2028h2` | `ct-2028h2` | `2028-07-01T00:00:00Z` | `2029-01-01T00:00:00Z` |
+| 2026h2 | `ct-test-2026h2` | — (not in current production config) | `2026-07-01T00:00:00Z` | `2027-01-01T00:00:00Z` |
+| 2027h1 | `ct-test-2027h1` | `ct-2027h1` (v2 domains) | `2027-01-01T00:00:00Z` | `2027-07-01T00:00:00Z` |
+| 2027h2 | `ct-test-2027h2` | `ct-2027h2` (v2 domains) | `2027-07-01T00:00:00Z` | `2028-01-01T00:00:00Z` |
+| 2028h1 | `ct-test-2028h1` | `ct-2028h1` (v2 domains) | `2028-01-01T00:00:00Z` | `2028-07-01T00:00:00Z` |
+| 2028h2 | `ct-test-2028h2` | `ct-2028h2` (v2 domains) | `2028-07-01T00:00:00Z` | `2029-01-01T00:00:00Z` |
 
 ## 4. Complete Test Configuration
 
@@ -56,7 +56,7 @@ listen:
     #hosts:
     #- ct-test.sunlight.sheca.com
     #cache: /var/db/sunlight/autocert-staging/
-checkpoints: /tank/shared/checkpoints.db
+checkpoints: /var/lib/sunlight/checkpoints.db
 logs:
   - shortname: ct-test-2026h2
     inception: 2026-09-01
@@ -65,8 +65,8 @@ logs:
     monitoringprefix: https://ct-test-2026h2-bucket.sheca.com
     ccadbroots: testing
     extraroots: /etc/sunlight/extra-roots-staging.pem
-    secret: /tank/enc/sheca2026h2.seed.bin
-    cache: /tank/caches/ct-test-2026h2/cache.db
+    secret: /etc/sunlight/secrets/sheca2026h2.seed.bin
+    cache: /var/lib/sunlight/caches/ct-test-2026h2/cache.db
     poolsize: 750
     s3region: ap-southeast-1
     s3bucket: ct-test-2026h2
@@ -81,8 +81,8 @@ logs:
     monitoringprefix: https://ct-test-2027h1-bucket.sheca.com
     ccadbroots: testing
     extraroots: /etc/sunlight/extra-roots-staging.pem
-    secret: /tank/enc/sheca2027h1.seed.bin
-    cache: /tank/caches/ct-test-2027h1/cache.db
+    secret: /etc/sunlight/secrets/sheca2027h1.seed.bin
+    cache: /var/lib/sunlight/caches/ct-test-2027h1/cache.db
     poolsize: 750
     s3region: ap-southeast-1
     s3bucket: ct-test-2027h1
@@ -97,8 +97,8 @@ logs:
     monitoringprefix: https://ct-test-2027h2-bucket.sheca.com
     ccadbroots: testing
     extraroots: /etc/sunlight/extra-roots-staging.pem
-    secret: /tank/enc/sheca2027h2.seed.bin
-    cache: /tank/caches/ct-test-2027h2/cache.db
+    secret: /etc/sunlight/secrets/sheca2027h2.seed.bin
+    cache: /var/lib/sunlight/caches/ct-test-2027h2/cache.db
     poolsize: 750
     s3region: ap-southeast-1
     s3bucket: ct-test-2027h2
@@ -113,8 +113,8 @@ logs:
     monitoringprefix: https://ct-test-2028h1-bucket.sheca.com
     ccadbroots: testing
     extraroots: /etc/sunlight/extra-roots-staging.pem
-    secret: /tank/enc/sheca2028h1.seed.bin
-    cache: /tank/caches/ct-test-2028h1/cache.db
+    secret: /etc/sunlight/secrets/sheca2028h1.seed.bin
+    cache: /var/lib/sunlight/caches/ct-test-2028h1/cache.db
     poolsize: 750
     s3region: ap-southeast-1
     s3bucket: ct-test-2028h1
@@ -129,8 +129,8 @@ logs:
     monitoringprefix: https://ct-test-2028h2-bucket.sheca.com
     ccadbroots: testing
     extraroots: /etc/sunlight/extra-roots-staging.pem
-    secret: /tank/enc/sheca2028h2.seed.bin
-    cache: /tank/caches/ct-test-2028h2/cache.db
+    secret: /etc/sunlight/secrets/sheca2028h2.seed.bin
+    cache: /var/lib/sunlight/caches/ct-test-2028h2/cache.db
     poolsize: 750
     s3region: ap-southeast-1
     s3bucket: ct-test-2028h2
@@ -141,7 +141,7 @@ logs:
 
 ## 5. Complete Production Configuration
 
-Configuration file: [sunlight-production.yaml](config/sunlight-production.yaml).
+Configuration file: [sunlight-production.yaml](config/sunlight-production.yaml). The current production deployment defines four logs on `-v2` domains; `ct-2026h2` is no longer part of it.
 
 ```yaml
 listen:
@@ -151,31 +151,16 @@ listen:
     #hosts:
     #- ct-test.sunlight.sheca.com
     #cache: /var/db/sunlight/autocert-staging/
-checkpoints: /tank/shared/checkpoints.db
+checkpoints: /var/lib/sunlight/checkpoints.db
 logs:
-  - shortname: ct-2026h2
-    inception: 2026-09-15
+  - shortname: XuHui2027H1
+    inception: 2026-11-18
     period: 200
-    submissionprefix: https://ct-2026h2-sunlight.sheca.com
-    monitoringprefix: https://ct-2026h2-bucket.sheca.com
-    ccadbroots: trusted
-    secret: /tank/enc/sheca2026h2.seed.bin
-    cache: /tank/caches/ct-2026h2/cache.db
-    poolsize: 750
-    s3region: ap-southeast-1
-    s3bucket: ct-2026h2
-    s3endpoint: https://s3-endpoint.example.invalid
-    notafterstart: 2026-07-01T00:00:00Z
-    notafterlimit: 2027-01-01T00:00:00Z
-
-  - shortname: ct-2027h1
-    inception: 2026-09-15
-    period: 200
-    submissionprefix: https://ct-2027h1-sunlight.sheca.com
-    monitoringprefix: https://ct-2027h1-bucket.sheca.com
-    ccadbroots: trusted
-    secret: /tank/enc/sheca2027h1.seed.bin
-    cache: /tank/caches/ct-2027h1/cache.db
+    submissionprefix: https://ct-2027h1-sunlight-v2.sheca.com
+    monitoringprefix: https://ct-2027h1-bucket-v2.sheca.com
+    roots: /etc/sunlight/roots.pem
+    secret: /etc/sunlight/secrets/sheca2027h1.seed.bin
+    cache: /var/lib/sunlight/caches/ct-2027h1/cache.db
     poolsize: 750
     s3region: ap-southeast-1
     s3bucket: ct-2027h1
@@ -183,14 +168,14 @@ logs:
     notafterstart: 2027-01-01T00:00:00Z
     notafterlimit: 2027-07-01T00:00:00Z
 
-  - shortname: ct-2027h2
-    inception: 2026-09-15
+  - shortname: XuHui2027H2
+    inception: 2026-11-18
     period: 200
-    submissionprefix: https://ct-2027h2-sunlight.sheca.com
-    monitoringprefix: https://ct-2027h2-bucket.sheca.com
-    ccadbroots: trusted
-    secret: /tank/enc/sheca2027h2.seed.bin
-    cache: /tank/caches/ct-2027h2/cache.db
+    submissionprefix: https://ct-2027h2-sunlight-v2.sheca.com
+    monitoringprefix: https://ct-2027h2-bucket-v2.sheca.com
+    roots: /etc/sunlight/roots.pem
+    secret: /etc/sunlight/secrets/sheca2027h2.seed.bin
+    cache: /var/lib/sunlight/caches/ct-2027h2/cache.db
     poolsize: 750
     s3region: ap-southeast-1
     s3bucket: ct-2027h2
@@ -198,14 +183,14 @@ logs:
     notafterstart: 2027-07-01T00:00:00Z
     notafterlimit: 2028-01-01T00:00:00Z
 
-  - shortname: ct-2028h1
-    inception: 2026-09-15
+  - shortname: JingAn2028H1
+    inception: 2026-11-18
     period: 200
-    submissionprefix: https://ct-2028h1-sunlight.sheca.com
-    monitoringprefix: https://ct-2028h1-bucket.sheca.com
-    ccadbroots: trusted
-    secret: /tank/enc/sheca2028h1.seed.bin
-    cache: /tank/caches/ct-2028h1/cache.db
+    submissionprefix: https://ct-2028h1-sunlight-v2.sheca.com
+    monitoringprefix: https://ct-2028h1-bucket-v2.sheca.com
+    roots: /etc/sunlight/roots.pem
+    secret: /etc/sunlight/secrets/sheca2028h1.seed.bin
+    cache: /var/lib/sunlight/caches/ct-2028h1/cache.db
     poolsize: 750
     s3region: ap-southeast-1
     s3bucket: ct-2028h1
@@ -213,14 +198,14 @@ logs:
     notafterstart: 2028-01-01T00:00:00Z
     notafterlimit: 2028-07-01T00:00:00Z
 
-  - shortname: ct-2028h2
-    inception: 2026-09-15
+  - shortname: JingAn2028H2
+    inception: 2026-11-18
     period: 200
-    submissionprefix: https://ct-2028h2-sunlight.sheca.com
-    monitoringprefix: https://ct-2028h2-bucket.sheca.com
-    ccadbroots: trusted
-    secret: /tank/enc/sheca2028h2.seed.bin
-    cache: /tank/caches/ct-2028h2/cache.db
+    submissionprefix: https://ct-2028h2-sunlight-v2.sheca.com
+    monitoringprefix: https://ct-2028h2-bucket-v2.sheca.com
+    roots: /etc/sunlight/roots.pem
+    secret: /etc/sunlight/secrets/sheca2028h2.seed.bin
+    cache: /var/lib/sunlight/caches/ct-2028h2/cache.db
     poolsize: 750
     s3region: ap-southeast-1
     s3bucket: ct-2028h2
