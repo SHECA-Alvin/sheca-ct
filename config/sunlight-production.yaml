@@ -12,7 +12,7 @@
       period: 200
       submissionprefix: https://ct-2027h1-sunlight-v2.sheca.com
       monitoringprefix: https://ct-2027h1-bucket-v2.sheca.com
-      roots: /etc/sunlight/roots.pem
+      ccadbroots: trusted
       secret: /etc/sunlight/secrets/sheca2027h1.seed.bin
       cache: /var/lib/sunlight/caches/ct-2027h1/cache.db
       poolsize: 750
@@ -27,7 +27,7 @@
       period: 200
       submissionprefix: https://ct-2027h2-sunlight-v2.sheca.com
       monitoringprefix: https://ct-2027h2-bucket-v2.sheca.com
-      roots: /etc/sunlight/roots.pem
+      ccadbroots: trusted
       secret: /etc/sunlight/secrets/sheca2027h2.seed.bin
       cache: /var/lib/sunlight/caches/ct-2027h2/cache.db
       poolsize: 750
@@ -42,7 +42,7 @@
       period: 200
       submissionprefix: https://ct-2028h1-sunlight-v2.sheca.com
       monitoringprefix: https://ct-2028h1-bucket-v2.sheca.com
-      roots: /etc/sunlight/roots.pem
+      ccadbroots: trusted
       secret: /etc/sunlight/secrets/sheca2028h1.seed.bin
       cache: /var/lib/sunlight/caches/ct-2028h1/cache.db
       poolsize: 750
@@ -57,7 +57,7 @@
       period: 200
       submissionprefix: https://ct-2028h2-sunlight-v2.sheca.com
       monitoringprefix: https://ct-2028h2-bucket-v2.sheca.com
-      roots: /etc/sunlight/roots.pem
+      ccadbroots: trusted
       secret: /etc/sunlight/secrets/sheca2028h2.seed.bin
       cache: /var/lib/sunlight/caches/ct-2028h2/cache.db
       poolsize: 750

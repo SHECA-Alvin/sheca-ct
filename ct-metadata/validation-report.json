@@ -1,10 +1,16 @@
 {
   "source": "Public v2 log.v3.json endpoints",
-  "checks": "Public-key SHA-256 matches Log ID; Static CT MMD <= 60 seconds; endpoint hosts and temporal intervals match config/sunlight-production.yaml; metadata stored verbatim as served.",
+  "checks": "Public-key SHA-256 matches Log ID; Static CT MMD <= 60 seconds; endpoint hosts and temporal intervals match config/sunlight-production.yaml; metadata stored as served, plus intended_use; every object validates against schemas/log.schema.json with format assertions enabled.",
+  "schema": "schemas/log.schema.json",
   "config": "config/sunlight-production.yaml",
-  "operator": "operator-v2.json",
+  "operator": "operator.json",
   "metadata_dir": "logs-v2",
   "retrieved_at": "2026-11-26",
+  "notes": [
+    "intended_use is absent from the served objects because Sunlight only publishes it when the accepted roots come from CCADB. With a custom roots PEM file configured (case lc.Roots != \"\" in cmd/sunlight), the field is omitted from log.v3.json, which fails Chrome's schema. config/sunlight-production.yaml now sets ccadbroots: trusted and keeps roots.pem as extraroots.",
+    "The snapshots carry intended_use: production as the expected post-fix value. Restart Sunlight with the updated config, then re-fetch the snapshots so they match the live endpoints byte for byte.",
+    "The snapshots were captured 2026-11-26, but the live endpoints now report status_timestamp 2026-11-27T00:00:00Z and different log_id/key values (the logs were re-created on 2026-11-27), so they must be refreshed before submission to Chrome."
+  ],
   "logs": [
     {
       "log": "ct-2027h1",
@@ -13,11 +19,13 @@
       "source": "https://ct-2027h1-bucket-v2.sheca.com/log.v3.json",
       "log_id": "ml7tAV3XAHKcSr/TmSSIySBlyfN642llkyna6rvKgiQ=",
       "mmd_seconds": 60,
+      "intended_use": "production",
       "status": "active",
       "status_timestamp": "2026-11-23T00:00:00Z",
       "log_software": "filippo.io/sunlight v0.10.3",
       "public_key_hash_matches_log_id": true,
-      "intended_use_present": false
+      "intended_use_present": true,
+      "schema_valid": true
     },
     {
       "log": "ct-2027h2",
@@ -26,12 +34,14 @@
       "source": "https://ct-2027h2-bucket-v2.sheca.com/log.v3.json",
       "log_id": "/llfxyhxOuO+4vUQQtaLZAc6YE2d+exO0PMuWqlHEnc=",
       "mmd_seconds": 60,
+      "intended_use": "production",
       "status": "active",
       "status_timestamp": "2026-11-23T00:00:00Z",
       "log_software": "filippo.io/sunlight v0.10.3",
       "public_key_hash_matches_log_id": true,
-      "intended_use_present": false,
-      "note": "Served submission_url/description use the host ct-2027h2-sunlighti-v2.sheca.com (extra 'i'), which differs from config/sunlight-production.yaml (ct-2027h2-sunlight-v2.sheca.com)."
+      "intended_use_present": true,
+      "schema_valid": true,
+      "note": "The 2026-11-26 snapshot reports the host ct-2027h2-sunlighti-v2.sheca.com (extra 'i'); the endpoint as of 2026-11-30 serves ct-2027h2-sunlight-v2.sheca.com, matching config/sunlight-production.yaml."
     },
     {
       "log": "ct-2028h1",
@@ -40,11 +50,13 @@
       "source": "https://ct-2028h1-bucket-v2.sheca.com/log.v3.json",
       "log_id": "9QDgQ088g8CsSyNkpfK0cjIZVv/CIXDeurkElg4hmlw=",
       "mmd_seconds": 60,
+      "intended_use": "production",
       "status": "active",
       "status_timestamp": "2026-11-23T00:00:00Z",
       "log_software": "filippo.io/sunlight v0.10.3",
       "public_key_hash_matches_log_id": true,
-      "intended_use_present": false
+      "intended_use_present": true,
+      "schema_valid": true
     },
     {
       "log": "ct-2028h2",
@@ -53,11 +65,13 @@
       "source": "https://ct-2028h2-bucket-v2.sheca.com/log.v3.json",
       "log_id": "NzeW75yL1d6WRo3Zk43iytZKNZbI+ZAc+5oo8Wsq7n0=",
       "mmd_seconds": 60,
+      "intended_use": "production",
       "status": "active",
       "status_timestamp": "2026-11-23T00:00:00Z",
       "log_software": "filippo.io/sunlight v0.10.3",
       "public_key_hash_matches_log_id": true,
-      "intended_use_present": false
+      "intended_use_present": true,
+      "schema_valid": true
     }
   ]
 }

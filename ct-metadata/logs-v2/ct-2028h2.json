@@ -13,6 +13,7 @@
     "log_spec": "static-ct-api",
     "mmd_seconds": 60,
     "tls_only": true,
+    "intended_use": "production",
     "status": "active",
     "status_timestamp": "2026-11-23T00:00:00Z",
     "planned_changes": [

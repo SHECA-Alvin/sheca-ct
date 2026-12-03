@@ -158,7 +158,8 @@ logs:
     period: 200
     submissionprefix: https://ct-2027h1-sunlight-v2.sheca.com
     monitoringprefix: https://ct-2027h1-bucket-v2.sheca.com
-    roots: /etc/sunlight/roots.pem
+    ccadbroots: trusted
+    extraroots: /etc/sunlight/roots.pem
     secret: /etc/sunlight/secrets/sheca2027h1.seed.bin
     cache: /var/lib/sunlight/caches/ct-2027h1/cache.db
     poolsize: 750
@@ -173,7 +174,8 @@ logs:
     period: 200
     submissionprefix: https://ct-2027h2-sunlight-v2.sheca.com
     monitoringprefix: https://ct-2027h2-bucket-v2.sheca.com
-    roots: /etc/sunlight/roots.pem
+    ccadbroots: trusted
+    extraroots: /etc/sunlight/roots.pem
     secret: /etc/sunlight/secrets/sheca2027h2.seed.bin
     cache: /var/lib/sunlight/caches/ct-2027h2/cache.db
     poolsize: 750
@@ -188,7 +190,8 @@ logs:
     period: 200
     submissionprefix: https://ct-2028h1-sunlight-v2.sheca.com
     monitoringprefix: https://ct-2028h1-bucket-v2.sheca.com
-    roots: /etc/sunlight/roots.pem
+    ccadbroots: trusted
+    extraroots: /etc/sunlight/roots.pem
     secret: /etc/sunlight/secrets/sheca2028h1.seed.bin
     cache: /var/lib/sunlight/caches/ct-2028h1/cache.db
     poolsize: 750
@@ -203,7 +206,8 @@ logs:
     period: 200
     submissionprefix: https://ct-2028h2-sunlight-v2.sheca.com
     monitoringprefix: https://ct-2028h2-bucket-v2.sheca.com
-    roots: /etc/sunlight/roots.pem
+    ccadbroots: trusted
+    extraroots: /etc/sunlight/roots.pem
     secret: /etc/sunlight/secrets/sheca2028h2.seed.bin
     cache: /var/lib/sunlight/caches/ct-2028h2/cache.db
     poolsize: 750
@@ -213,3 +217,5 @@ logs:
     notafterstart: 2028-07-01T00:00:00Z
     notafterlimit: 2029-01-01T00:00:00Z
 ```
+
+注意：这里使用 `ccadbroots: trusted`，并把原来的 `roots.pem` 作为 `extraroots` 合并进去。当日志配置了自定义 `roots` 文件时，Sunlight 不会在 `log.v3.json` 中输出 `intended_use`，而 Chrome 的 [`log_schema_v2.json`](https://googlechrome.github.io/CertificateTransparency/log_schema_v2.json) 要求该字段，因此可提交的生产日志不能只配置 `roots`。
